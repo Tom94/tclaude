@@ -295,6 +295,8 @@ def model_version(model: str) -> str | None:
         return "5.1"
     elif "5-5" in model:
         return "5.5"
+    elif "5-6" in model:
+        return "5.6"
     elif "5" in model:
         return "5.0"
 

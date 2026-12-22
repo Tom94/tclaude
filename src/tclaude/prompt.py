@@ -138,8 +138,8 @@ async def stream_response(
         params["system"] = [{"type": "text", "text": system_prompt}]
 
     # Add extended thinking if enabled
+    version = model_version(model)
     if enable_thinking:
-        version = model_version(model)
         if version is not None and Version(version) >= Version("4.6"):
             if isinstance(thinking_budget, int):
                 raise ValueError("For models version 4.6 and above, thinking_budget must be a string.")
@@ -155,6 +155,9 @@ async def stream_response(
                 "type": "enabled",
                 "budget_tokens": thinking_budget if thinking_budget is not None else max(1024, max_tokens // 2),
             }
+    else:
+        if version is not None and Version(version) >= Version("5.6"):
+            params["thinking"] = {"block_binding": {"prefix_mismatch_behavior": "drop_block"}}
 
     # Add web search tool if enabled
     tools: list[JSON] = []

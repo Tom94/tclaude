@@ -49,6 +49,7 @@ def get_messages_endpoint_anthropic(model: str, url: str, api_key: str) -> tuple
         "mcp-client-2025-04-04",
         "fine-grained-tool-streaming-2025-05-14",
         "cache-diagnosis-2026-04-07",
+        "thinking-binding-controls-2026-08-01",
     ]
 
     headers = {
